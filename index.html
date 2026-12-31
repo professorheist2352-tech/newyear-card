@@ -6,8 +6,8 @@
 <style>
 :root{box-sizing:border-box;color-scheme:dark;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
 *{box-sizing:inherit}
-body{margin:0;min-height:100vh;background:radial-gradient(circle at 50% 30%,#3b2378,#0d0a2a 70%);color:#fff;font-family:Nunito,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;overflow:hidden}
-#book{position:relative;width:min(84vw,360px);height:min(66vh,500px);perspective:1500px;cursor:pointer}
+body{margin:0;min-height:100vh;min-height:100dvh;background:radial-gradient(circle at 50% 30%,#3b2378,#0d0a2a 70%);color:#fff;font-family:Nunito,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;overflow:hidden}
+#book{position:relative;width:min(84vw,360px);height:min(66vh,500px);height:min(66dvh,500px);perspective:1500px;cursor:pointer}
 .page{position:absolute;inset:0;border-radius:6px 18px 18px 6px;padding:28px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:16px;background:linear-gradient(145deg,#fff8e1,#ffe2ee);color:#31195c;border:3px double #c99a2e;transform-origin:left;transition:transform .9s,opacity .9s;backface-visibility:hidden;overflow:auto}
 .page.turned{transform:rotateY(-150deg);opacity:0;pointer-events:none}
 .e{font-size:64px;line-height:1.2}
@@ -38,13 +38,13 @@ button:disabled{opacity:.4}
 <div id="n" aria-live="polite"></div>
 <nav><button id="back">Back</button><button id="next">Next page</button></nav>
 <script>
-let pages=[["🌸","Happy New Year, my dear friend Sneha!","Tap to open your card"],["✨","You shine","May 2027 be as bright and lovely as the joy you bring to people around you, and bring you happiness, new opportunities and countless reasons to smile."],["💐","Thank you","For the laughs, the talks and for being there. I’m so glad you’re my friend."],["🌟","My wish for you","Good health, peace of mind and big dreams. Keep smiling, keep dreaming and keep becoming the person you want to be."],["🥂","To us!","Grateful for the friendship, the laughs and all the little moments.","Here’s to making many more memories together in 2027.\nHappy New Year, Sneha!"]];
+let pages=[["🌸","Happy New Year, my dear friend Sneha!","Tap to open your card"],["✨","You shine","May 2027 be as bright and lovely as the joy you bring to people around you, and bring you happiness, new opportunities and countless reasons to smile."],["💐","Thank you","For the laughs, the talks and for being there. I’m so glad you’re my friend."],["🌟","My wish for you","Good health, peace of mind and big dreams. Keep smiling, keep dreaming and keep becoming the person you want to be."],["🥂","To us!","Grateful for the friendship, the laughs and all the little moments.","Just a little reminder that you’re a wonderful person. Keep smiling, keep shining and always stay the way you are!\nHappy New Year, Sneha!"]];
 let i=0,ed=false;const $=id=>document.getElementById(id),book=$("book");
 const save=()=>{try{localStorage.setItem("card",JSON.stringify(pages))}catch(e){}};
 function draw(){book.innerHTML="";pages.forEach((p,k)=>{const d=document.createElement("div");d.className="page t"+k%5;d.style.zIndex=pages.length-k;
 const deco=["🎆","🦋","🌸","⭐","🎈"][k%5];for(let m=0;m<7;m++){const f=document.createElement("span");f.className="d";f.textContent=deco;f.ariaHidden=true;f.style.cssText=`left:${5+m*13}%;animation-delay:${-m*1.7}s`;d.append(f)}
 ["div","h1","p","p"].slice(0,p.length).forEach((t,j)=>{const el=document.createElement(t);if(!j)el.className="e";el.textContent=p[j];el.contentEditable=ed;el.oninput=()=>{p[j]=el.innerText;save()};d.append(el)});
-if(k===pages.length-1&&!ed){const e=d.querySelector(".e"),ms=d.querySelectorAll(":scope>p");const b=document.createElement("button");b.textContent="Open your gift";e.textContent="🎁";ms.forEach(m=>m.hidden=true);d.append(b);b.onclick=ev=>{ev.stopPropagation();e.textContent="🤝";ms.forEach(m=>m.hidden=false);b.remove();[0,400,800].forEach(t=>setTimeout(spark,t))}}
+if(k===pages.length-1&&!ed){const e=d.querySelector(".e"),ms=d.querySelectorAll(":scope>h1,:scope>p");const b=document.createElement("button");b.textContent="Open your gift";e.textContent="🎁";ms.forEach(m=>m.hidden=true);d.append(b);b.onclick=ev=>{ev.stopPropagation();e.textContent="🤝";ms.forEach(m=>m.hidden=false);b.remove();[0,400,800].forEach(t=>setTimeout(spark,t))}}
 book.append(d)});show()}
 function show(){[...book.children].forEach((d,k)=>{d.classList.toggle("turned",k<i);d.inert=k!==i});$("n").textContent=`Page ${i+1} of ${pages.length}`;$("back").disabled=!i;$("next").disabled=i===pages.length-1}
 function spark(){for(let k=0;k<40;k++){const s=document.createElement("i"),a=Math.random()*6.3,r=60+Math.random()*180;s.className="s";s.style.cssText=`left:50%;top:40%;z-index:99;background:hsl(${Math.random()*360} 100% 70%);--x:${Math.cos(a)*r}px;--y:${Math.sin(a)*r}px`;document.body.append(s);setTimeout(()=>s.remove(),1000)}}
